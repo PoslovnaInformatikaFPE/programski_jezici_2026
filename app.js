@@ -125,46 +125,70 @@
 // console.log("cijene sa PDV", cijeneSaPDV)
 
 // Objekat
-const udzbenik = {
-    naziv: "Poslovna informatika",
-    autor: "Srđan Damjanović",
-    godina_izdanja: 2021,
-    zanr: "Informatika",
-    nastavna_literatura: true,
-    kolicina: 10
-}
+// const udzbenik = {
+//     naziv: "Poslovna informatika",
+//     autor: "Srđan Damjanović",
+//     godina_izdanja: 2021,
+//     zanr: "Informatika",
+//     nastavna_literatura: true,
+//     kolicina: 10
+// }
 
-console.log("udzbenik ", udzbenik)
-console.log("godina izdanja knjige", udzbenik.godina_izdanja)
+// console.log("udzbenik ", udzbenik)
+// console.log("godina izdanja knjige", udzbenik.godina_izdanja)
 
-udzbenik.godina_izdanja = 2025
-console.log("udzbenik posle izmjene godine", udzbenik)
-console.log("godina izdanja knjige", udzbenik.godina_izdanja)
+// udzbenik.godina_izdanja = 2025
+// console.log("udzbenik posle izmjene godine", udzbenik)
+// console.log("godina izdanja knjige", udzbenik.godina_izdanja)
 
-udzbenik.cijena = 35
-console.log("udzbenik posle dodate cijene", udzbenik)
+// udzbenik.cijena = 35
+// console.log("udzbenik posle dodate cijene", udzbenik)
 
-console.log("svi atributi", Object.keys(udzbenik))
-console.log("sve vrijednosti", Object.values(udzbenik))
-console.log("provjera da li ima property", Object.hasOwn(udzbenik, "autor"))
+// console.log("svi atributi", Object.keys(udzbenik))
+// console.log("sve vrijednosti", Object.values(udzbenik))
+// console.log("provjera da li ima property", Object.hasOwn(udzbenik, "autor"))
 
-const nizStudenata = [
-    {
-        ime:"Petar",
-        godiste: 2000
-    },
-    {
-        ime: "Milica",
-        godiste:2004
-    },
-    {
-        ime: "Ivana",
-        godiste: 2005
-    }
-]
+// const nizStudenata = [
+//     {
+//         ime:"Petar",
+//         godiste: 2000
+//     },
+//     {
+//         ime: "Milica",
+//         godiste:2004
+//     },
+//     {
+//         ime: "Ivana",
+//         godiste: 2005
+//     }
+// ]
 
-console.log("prvi student", nizStudenata[0])
-console.log("ime drugog studenta", nizStudenata[1].ime)
-console.log("ime drugog studenta", nizStudenata[nizStudenata.length-1].godiste)
+// console.log("prvi student", nizStudenata[0])
+// console.log("ime drugog studenta", nizStudenata[1].ime)
+// console.log("ime drugog studenta", nizStudenata[nizStudenata.length-1].godiste)
 
-nizStudenata.forEach(student=>console.log(student.ime))
+// nizStudenata.forEach(student=>console.log(student.ime))
+
+// sinhrono
+// console.log(1)
+
+// setTimeout(()=>{
+//     console.log(2)
+// }, 2000)
+
+// console.log(3)
+
+async function getUsers(){
+    const response = await fetch("https://jsonplaceholder.typicode.com/todos")
+    const data = await response.json()
+    console.log("data", data)
+}   
+
+getUsers()
+
+// setInterval(()=>{
+//     console.log("prvi print")
+// },1)
+
+// console.log("drugi print")
+// console.log("treći print")
