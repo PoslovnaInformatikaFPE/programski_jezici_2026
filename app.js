@@ -178,17 +178,44 @@
 
 // console.log(3)
 
-async function getUsers(){
-    const response = await fetch("https://jsonplaceholder.typicode.com/todos")
-    const data = await response.json()
-    console.log("data", data)
-}   
-
-getUsers()
-
 // setInterval(()=>{
 //     console.log("prvi print")
 // },1)
 
 // console.log("drugi print")
 // console.log("treći print")
+
+async function getUsers() {
+
+    try {
+        const response = await fetch("https://jsonplaceholder.typicode.com/users")
+
+        if (!response.ok) { //ako fetch nije dobar
+            throw new Error("Nismo dobili podatke")
+        }
+
+        const users = await response.json()
+        const tableBody = document.getElementById("usersTableBody")
+        tableBody.innerHTML = "" // da table body bude prazan, čišćenje
+
+        users.forEach(user => {
+            tableBody.innerHTML += `
+                <tr>
+                    <td>${user.id}</td>
+                    <td>${user.name}</td>
+                    <td>${user.email}</td>
+                    <td>${user.phone}</td>
+                    <td>${user.address.city}, ${user.address.street}</td>
+                </tr>
+            `
+        });
+
+        console.log("users", users)
+    } catch (err) {
+        console.log("Desila se greška na fetchu - ", err.message)
+    }
+
+
+}
+
+getUsers()
