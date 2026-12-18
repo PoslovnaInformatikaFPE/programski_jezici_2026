@@ -39,9 +39,33 @@
             </tr>
         </thead>
         <tbody id="usersTableBody">
-            
+
         </tbody>
     </table>
+
+    <form id="formaZaUnosUsera">
+        <label>
+            Name
+            <input type="text" id="name" placeholder="Marija Marić" />
+        </label>
+        <br />
+        <label>
+            Email
+            <input type="email" id="mail" placeholder="marija.maric@gmail.com" />
+        </label>
+        <br />
+        <label>
+            Phone
+            <input type="text" id="phone" placeholder="+387 55 656 646" />
+        </label>
+        <br />
+        <label>
+            Address
+            <input type="text" id="address" placeholder="Semberskih ratara br. 7" />
+        </label>
+        <br />
+        <button type="button" onclick="saveUser()">Sačuvaj</button>
+    </form>
 
     <!-- Kod ispod je za povezivanje java script-a -->
     <script src="app.js"></script>

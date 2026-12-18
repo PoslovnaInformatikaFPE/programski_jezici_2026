@@ -214,8 +214,42 @@ async function getUsers() {
     } catch (err) {
         console.log("Desila se greška na fetchu - ", err.message)
     }
-
-
 }
 
 getUsers()
+
+async function saveUser() {
+    const user = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("mail").value,
+        phone: document.getElementById("phone").value,
+        address: document.getElementById("address").value
+    } // skupljamo podatke iz input polja koje šaljemo serveru
+    
+    if(!user.name){
+        alert("Niste upisali ime")
+        return // prekida dalje izvršavanje funkcije
+    }
+
+    console.log("user: ", user)
+
+    try {
+        const response = await fetch("https://jsonplaceholder.typicode.com/users", {
+            method: "POST", // metoda POST je zaslanje podataka
+            headers: {
+                "Contet-Type": "application/json" // oznaka za server da zna kakve podatke prima
+            },
+            body: JSON.stringify(user) // podaci koje šaljemo
+        })
+
+        if (!response.ok) {
+            throw new Error("Nisu sačuvani podaci")
+        }
+
+        getUsers() // osvježavamo tabelu sa novim podacima, tj novim korisnikom
+        alert("Uspješno je sačuvano")
+    } catch (err) {
+        console.log("Desila se greška prilikom čuvanja podataka - ", err.message)
+    }
+
+}
