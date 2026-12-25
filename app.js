@@ -206,6 +206,9 @@ async function getUsers() {
                     <td>${user.email}</td>
                     <td>${user.phone}</td>
                     <td>${user.address.city}, ${user.address.street}</td>
+                    <td>
+                        <button onClick="deleteUser(${user.id})">Delete</button>
+                    </td>
                 </tr>
             `
         });
@@ -225,8 +228,8 @@ async function saveUser() {
         phone: document.getElementById("phone").value,
         address: document.getElementById("address").value
     } // skupljamo podatke iz input polja koje šaljemo serveru
-    
-    if(!user.name){
+
+    if (!user.name) {
         alert("Niste upisali ime")
         return // prekida dalje izvršavanje funkcije
     }
@@ -252,4 +255,21 @@ async function saveUser() {
         console.log("Desila se greška prilikom čuvanja podataka - ", err.message)
     }
 
+}
+
+async function deleteUser(id) {
+    try {
+        const response = await fetch(`https://jsonplaceholder.typicode.com/users/${id}`, {
+            method: "DELETE"
+        })
+
+        if (!response.ok) {
+            throw new Error("Nismo obrisali korisnika")
+        }
+
+        alert(`Izbrisan korisnika sa idjem ${id}`)
+        getUsers()
+    } catch (err) {
+        console.log(err.message)
+    }
 }
