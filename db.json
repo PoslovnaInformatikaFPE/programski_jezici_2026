@@ -1,0 +1,22 @@
+{
+    "users": [
+        {
+            "id": "1",
+            "name": "Marko",
+            "email": "marko@sdfasd.com",
+            "phone": "32412341234",
+            "address": {
+                "city": "Bijeljina"
+            }
+        },
+        {
+            "id": "2",
+            "name": "Milica",
+            "email": "milica@sdfasd.com",
+            "phone": "111111",
+            "address": {
+                "city": "Brčko"
+            }
+        }
+    ]
+}
